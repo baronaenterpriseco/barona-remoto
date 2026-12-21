@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 import '../../common.dart';
+import '../../common/barona_preview.dart';
 import '../../common/formatter/id_formatter.dart';
 import '../../models/peer_model.dart';
 import '../../models/platform_model.dart';
@@ -148,7 +149,9 @@ class _PeerCardState extends State<_PeerCard>
       children: [
         Container(
             decoration: BoxDecoration(
-              color: str2color('${peer.id}${peer.platform}', 0x7f),
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xFF13254F)
+                  : const Color(0xFFE8F0FF),
               borderRadius: isPortrait
                   ? BorderRadius.circular(_tileRadius)
                   : BorderRadius.only(
@@ -161,8 +164,12 @@ class _PeerCardState extends State<_PeerCard>
             height: isPortrait ? 50 : null,
             child: Stack(
               children: [
-                getPlatformImage(peer.platform, size: isPortrait ? 38 : 30)
-                    .paddingAll(6),
+                ColorFiltered(
+                  colorFilter: const ColorFilter.mode(
+                      Color(0xFF2F7BFF), BlendMode.srcIn),
+                  child: getPlatformImage(peer.platform,
+                      size: isPortrait ? 38 : 30),
+                ).paddingAll(6),
                 if (_shouldBuildPasswordIcon(peer))
                   Positioned(
                     top: 1,
@@ -288,6 +295,8 @@ class _PeerCardState extends State<_PeerCard>
     final name = hideUsernameOnCard == true
         ? peer.hostname
         : '${peer.username}${peer.username.isNotEmpty && peer.hostname.isNotEmpty ? '@' : ''}${peer.hostname}';
+    final preview = BaronaPreview.bytes(peer.id);
+    final baronaDark = Theme.of(context).brightness == Brightness.dark;
     final child = Card(
       color: Colors.transparent,
       elevation: 0,
@@ -306,7 +315,16 @@ class _PeerCardState extends State<_PeerCard>
               children: [
                 Expanded(
                   child: Container(
-                    color: str2color('${peer.id}${peer.platform}', 0x7f),
+                    decoration: BoxDecoration(
+                      color: baronaDark
+                          ? const Color(0xFF13254F)
+                          : const Color(0xFFE8F0FF),
+                      image: preview == null
+                          ? null
+                          : DecorationImage(
+                              image: MemoryImage(preview),
+                              fit: BoxFit.cover),
+                    ),
                     child: Row(
                       children: [
                         Expanded(
@@ -315,8 +333,14 @@ class _PeerCardState extends State<_PeerCard>
                             children: [
                               Container(
                                 padding: const EdgeInsets.all(6),
-                                child:
-                                    getPlatformImage(peer.platform, size: 60),
+                                child: preview != null
+                                    ? const SizedBox(width: 60, height: 60)
+                                    : ColorFiltered(
+                                        colorFilter: const ColorFilter.mode(
+                                            Color(0xFF2F7BFF), BlendMode.srcIn),
+                                        child: getPlatformImage(peer.platform,
+                                            size: 52),
+                                      ),
                               ),
                               Row(
                                 children: [
@@ -326,8 +350,19 @@ class _PeerCardState extends State<_PeerCard>
                                       waitDuration: const Duration(seconds: 1),
                                       child: Text(
                                         name,
-                                        style: const TextStyle(
-                                            color: Colors.white70,
+                                        style: TextStyle(
+                                            color: preview != null
+                                                ? Colors.white
+                                                : (baronaDark
+                                                    ? const Color(0xFFB8C5E3)
+                                                    : const Color(0xFF55627F)),
+                                            shadows: preview != null
+                                                ? const [
+                                                    Shadow(
+                                                        blurRadius: 4,
+                                                        color: Colors.black)
+                                                  ]
+                                                : null,
                                             fontSize: 12),
                                         textAlign: TextAlign.center,
                                         overflow: TextOverflow.ellipsis,
@@ -362,7 +397,7 @@ class _PeerCardState extends State<_PeerCard>
                   ),
                 ),
                 Container(
-                  color: Theme.of(context).colorScheme.background,
+                  color: baronaDark ? const Color(0xFF0C1836) : Colors.white,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -1483,7 +1518,9 @@ Widget getOnline(double rightPadding, bool online) {
       child: Padding(
           padding: EdgeInsets.fromLTRB(0, 4, rightPadding, 4),
           child: CircleAvatar(
-              radius: 3, backgroundColor: online ? Colors.green : kColorWarn)));
+              radius: 4,
+              backgroundColor:
+                  online ? MyTheme.baronaOk : const Color(0xFF9AA8C8))));
 }
 
 Widget build_more(BuildContext context,

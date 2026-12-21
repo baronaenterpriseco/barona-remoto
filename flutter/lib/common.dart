@@ -248,17 +248,34 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
+  static const Color grayBg = Color(0xFFEEF3FB);
+  static const Color accent = Color(0xFF1A5FE0);
+  static const Color accent50 = Color(0x771A5FE0);
+  static const Color accent80 = Color(0xAA1A5FE0);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF00B6F0);
+  static const Color idColor = Color(0xFF2F7BFF);
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
   static const Color cmIdColor = Color(0xFF21790B);
   static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF2C8CFF);
+  static const Color button = Color(0xFF1A5FE0);
+
+  // Barona Remoto: colores de la marca
+  static const Color baronaNavy = Color(0xFF061A40);
+  static const Color baronaNavyDeep = Color(0xFF050A18);
+  static const Color baronaCard = Color(0xFF0C2556);
+  static const Color baronaCardBorder = Color(0xFF1D3A75);
+  static const Color baronaCardButton = Color(0xFF17336B);
+  static const Color baronaSky = Color(0xFF8CC1FB);
+  static const Color baronaInk = Color(0xFFEEF3FF);
+  static const Color baronaInk2 = Color(0xFFB8C5E3);
+  static const Color baronaOk = Color(0xFF22C55E);
+  static const Color baronaWarn = Color(0xFFF5B83D);
+  static const Color baronaWarnBg = Color(0xFF2A1D05);
+  static const Color baronaWarnBorder = Color(0xFF5C4210);
+  static const Color baronaWarnText = Color(0xFFF7E3B5);
+  static const String fontTitle = 'Lexend';
+  static const String fontMono = 'JetBrainsMono';
   static const Color hoverBorder = Color(0xFF999999);
 
   // ListTile
@@ -373,8 +390,9 @@ class MyTheme {
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
+    fontFamily: 'Inter',
     hoverColor: Color.fromARGB(255, 224, 224, 224),
-    scaffoldBackgroundColor: Colors.white,
+    scaffoldBackgroundColor: Color(0xFFF4F7FD),
     dialogBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
@@ -401,7 +419,7 @@ class MyTheme {
           )
         : null,
     textTheme: const TextTheme(
-        titleLarge: TextStyle(fontSize: 19, color: Colors.black87),
+        titleLarge: TextStyle(fontSize: 19, color: Color(0xFF0D1530), fontFamily: 'Lexend', fontWeight: FontWeight.w600),
         titleSmall: TextStyle(fontSize: 14, color: Colors.black87),
         bodySmall: TextStyle(fontSize: 12, color: Colors.black87, height: 1.25),
         bodyMedium:
@@ -452,7 +470,7 @@ class MyTheme {
         style:
             MenuStyle(backgroundColor: MaterialStatePropertyAll(Colors.white))),
     colorScheme: ColorScheme.light(
-        primary: Colors.blue, secondary: accent, background: grayBg),
+        primary: accent, secondary: accent, background: grayBg),
     popupMenuTheme: PopupMenuThemeData(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -471,9 +489,10 @@ class MyTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: false,
     brightness: Brightness.dark,
-    hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF18191E),
-    dialogBackgroundColor: Color(0xFF18191E),
+    fontFamily: 'Inter',
+    hoverColor: Color(0xFF16264D),
+    scaffoldBackgroundColor: Color(0xFF08112A),
+    dialogBackgroundColor: Color(0xFF08112A),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -483,14 +502,14 @@ class MyTheme {
         borderRadius: BorderRadius.circular(18.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF24252B),
+          color: Color(0xFF13254F),
         ),
       ),
     ),
     scrollbarTheme: scrollbarThemeDark,
     inputDecorationTheme: (isDesktop || isWebDesktop)
         ? InputDecorationTheme(
-            fillColor: Color(0xFF24252B),
+            fillColor: Color(0xFF13254F),
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
@@ -499,7 +518,7 @@ class MyTheme {
           )
         : null,
     textTheme: const TextTheme(
-      titleLarge: TextStyle(fontSize: 19),
+      titleLarge: TextStyle(fontSize: 19, fontFamily: 'Lexend', fontWeight: FontWeight.w600),
       titleSmall: TextStyle(fontSize: 14),
       bodySmall: TextStyle(fontSize: 12, height: 1.25),
       bodyMedium: TextStyle(fontSize: 14, height: 1.25),
@@ -509,7 +528,7 @@ class MyTheme {
         color: accent80,
       ),
     ),
-    cardColor: Color(0xFF24252B),
+    cardColor: Color(0xFF13254F),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: Colors.white70,
@@ -543,7 +562,7 @@ class MyTheme {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Color(0xFF24252B),
+        backgroundColor: Color(0xFF13254F),
         side: BorderSide(color: Colors.white12, width: 0.5),
         disabledForegroundColor: Colors.white70,
         foregroundColor: Colors.white70,
@@ -558,11 +577,11 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style: MenuStyle(
-            backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
+            backgroundColor: MaterialStatePropertyAll(Color(0xFF050A18)))),
     colorScheme: ColorScheme.dark(
-      primary: Colors.blue,
+      primary: Color(0xFF2F7BFF),
       secondary: accent,
-      background: Color(0xFF24252B),
+      background: Color(0xFF13254F),
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(

@@ -44,6 +44,7 @@ import '../common/widgets/dialog.dart';
 import 'input_model.dart';
 import 'platform_model.dart';
 import 'package:flutter_hbb/utils/scale.dart';
+import 'package:flutter_hbb/common/barona_preview.dart';
 
 import 'package:flutter_hbb/generated_bridge.dart'
     if (dart.library.html) 'package:flutter_hbb/web/bridge.dart';
@@ -135,6 +136,7 @@ class FfiModel with ChangeNotifier {
   bool isRefreshing = false;
 
   Timer? timerScreenshot;
+  bool baronaPreviewPending = false;
 
   Rect? get rect => _rect;
   bool get isOriginalResolutionSet =>
@@ -483,6 +485,13 @@ class FfiModel with ChangeNotifier {
 
   _handleScreenshot(
       Map<String, dynamic> evt, SessionID sessionId, String peerId) {
+    if (baronaPreviewPending) {
+      baronaPreviewPending = false;
+      if ((evt['msg'] ?? '').isEmpty) {
+        BaronaPreview.save(sessionId, peerId);
+      }
+      return;
+    }
     timerScreenshot?.cancel();
     timerScreenshot = null;
     final msg = evt['msg'] ?? '';
@@ -4338,6 +4347,9 @@ class FFI {
         await canvasModel.initializeEdgeScrollEdgeThickness();
         for (final cb in imageModel.callbacksOnFirstImage) {
           cb(id);
+        }
+        if (isDesktop && connType == ConnType.defaultConn) {
+          BaronaPreview.schedule(this);
         }
       } finally {
         _applyPendingMonitorRestore();

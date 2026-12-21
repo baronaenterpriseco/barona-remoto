@@ -292,5 +292,13 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("api_server_empty_tip", "With API Server empty, your custom server defaults to HTTP. Contact your administrator to enable HTTPS."),
         ("android-logs-folder-tip", "Choose Android → media to store log files."),
         ("install-directory-not-empty-tip", "The selected folder is not empty. Installation may delete existing data. Consider choosing a different folder."),
+        // Barona Remoto (these entries override earlier ones with the same key)
+        ("Your Desktop", "My computer"),
+        ("desk_tip", "Share these details only with someone you trust to help you."),
+        ("Control Remote Desktop", "Connect to a computer"),
+        ("One-time Password", "Temporary password"),
+        ("Enter Remote ID", "Enter the computer ID"),
+        ("barona_scam_tip", "Barona will never call you to ask for your ID and password. If someone does, hang up."),
+        ("barona_connect_subtitle", "Enter the ID you were given and press Connect."),
     ].iter().cloned().collect();
 }

@@ -80,15 +80,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isOutgoingOnly = bind.isOutgoingOnly();
     final children = <Widget>[
       if (!isOutgoingOnly) buildPresetPasswordWarning(),
-      if (bind.isCustomClient())
-        Align(
-          alignment: Alignment.center,
-          child: loadPowered(context),
-        ),
-      Align(
-        alignment: Alignment.center,
-        child: loadLogo(),
-      ),
+      _buildBaronaHeader(context),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
@@ -126,11 +118,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       ]);
     }
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
-    return ChangeNotifierProvider.value(
+    return Theme(
+      data: MyTheme.darkTheme.copyWith(
+          scaffoldBackgroundColor: MyTheme.baronaNavy,
+          cardColor: MyTheme.baronaCard),
+      child: ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
-        width: isIncomingOnly ? 280.0 : 200.0,
-        color: Theme.of(context).colorScheme.background,
+        width: isIncomingOnly ? 280.0 : 250.0,
+        color: MyTheme.baronaNavy,
         child: Stack(
           children: [
             Column(
@@ -142,7 +138,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                     children: children,
                   ),
                 ),
-                Expanded(child: Container())
+                Expanded(child: Container()),
+                if (!isOutgoingOnly) _buildBaronaScamTip(context),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8, bottom: 10),
+                  child: loadPowered(context),
+                ),
               ],
             ),
             if (isOutgoingOnly)
@@ -175,6 +176,52 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           ],
         ),
       ),
+    ));
+  }
+
+  Widget _buildBaronaHeader(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 18, right: 16, top: 22),
+      child: Row(children: [
+        loadIcon(42),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Barona Remoto',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontFamily: MyTheme.fontTitle,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18,
+                        color: MyTheme.baronaInk)),
+                const SizedBox(height: 2),
+                Text(translate('Secure remote support'),
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: MyTheme.baronaInk2)),
+              ]),
+        ),
+      ]),
+    );
+  }
+
+  Widget _buildBaronaScamTip(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(left: 16, right: 16, top: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+          color: MyTheme.baronaWarnBg,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: MyTheme.baronaWarnBorder)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(Icons.warning_amber_rounded, size: 18, color: MyTheme.baronaWarn),
+        const SizedBox(width: 10),
+        Expanded(
+            child: Text(translate('barona_scam_tip'),
+                style: TextStyle(
+                    fontSize: 12, height: 1.4, color: MyTheme.baronaWarnText))),
+      ]),
     );
   }
 
@@ -188,16 +235,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
     return Container(
-      margin: const EdgeInsets.only(left: 20, right: 11),
-      height: 57,
+      margin: const EdgeInsets.only(left: 16, right: 16, top: 4),
+      padding: const EdgeInsets.only(left: 14, right: 6, top: 6, bottom: 4),
+      height: 82,
+      decoration: BoxDecoration(
+          color: MyTheme.baronaCard,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: MyTheme.baronaCardBorder)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Container(
-            width: 2,
-            decoration: const BoxDecoration(color: MyTheme.accent),
-          ).marginOnly(top: 5),
+          const SizedBox.shrink(),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 7),
@@ -213,12 +262,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         Text(
                           translate("ID"),
                           style: TextStyle(
-                              fontSize: 14,
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.color
-                                  ?.withOpacity(0.5)),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.6,
+                              color: MyTheme.baronaSky),
                         ).marginOnly(top: 5),
                         buildPopupMenu(context)
                       ],
@@ -239,7 +286,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 23,
+                          fontFamily: MyTheme.fontMono,
+                          color: MyTheme.baronaInk,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
@@ -295,16 +344,17 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
-      margin: EdgeInsets.only(left: 20.0, right: 16, top: 13, bottom: 13),
+      margin: EdgeInsets.only(left: 16.0, right: 16, top: 12, bottom: 8),
+      padding: EdgeInsets.only(left: 14, right: 6, top: 10, bottom: 6),
+      decoration: BoxDecoration(
+          color: MyTheme.baronaCard,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: MyTheme.baronaCardBorder)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Container(
-            width: 2,
-            height: 52,
-            decoration: BoxDecoration(color: MyTheme.accent),
-          ),
+          const SizedBox(width: 0, height: 52),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 7),
@@ -314,7 +364,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                   AutoSizeText(
                     translate("One-time Password"),
                     style: TextStyle(
-                        fontSize: 14, color: textColor?.withOpacity(0.5)),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.6,
+                        color: MyTheme.baronaSky),
                     maxLines: 1,
                   ),
                   Row(
@@ -336,7 +389,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               contentPadding:
                                   EdgeInsets.only(top: 14, bottom: 10),
                             ),
-                            style: TextStyle(fontSize: 15),
+                            style: TextStyle(
+                                fontSize: 19,
+                                fontFamily: MyTheme.fontMono,
+                                color: MyTheme.baronaInk),
                           ).workaroundFreezeLinuxMint(),
                         ),
                       ),
@@ -351,7 +407,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   Icons.refresh,
                                   color: refreshHover.value
                                       ? textColor
-                                      : Color(0xFFDDDDDD),
+                                      : MyTheme.baronaInk2,
                                   size: 22,
                                 ))),
                           ),
@@ -366,7 +422,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                 Icons.edit,
                                 color: editHover.value
                                     ? textColor
-                                    : Color(0xFFDDDDDD),
+                                    : MyTheme.baronaInk2,
                                 size: 22,
                               ).marginOnly(right: 8, top: 4),
                             ),
@@ -377,6 +433,16 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         ),
                     ],
                   ),
+                  if (model.verificationMethod == kUsePermanentPassword)
+                    Row(children: [
+                      Icon(Icons.check, size: 15, color: MyTheme.baronaOk),
+                      const SizedBox(width: 6),
+                      Expanded(
+                          child: Text(translate('Permanent access active'),
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  fontSize: 12, color: MyTheme.baronaInk2))),
+                    ]).marginOnly(bottom: 4),
                 ],
               ),
             ),
@@ -390,7 +456,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final isOutgoingOnly = bind.isOutgoingOnly();
     return Padding(
       padding:
-          const EdgeInsets.only(left: 20.0, right: 16, top: 16.0, bottom: 5),
+          const EdgeInsets.only(left: 18.0, right: 16, top: 20.0, bottom: 10),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,

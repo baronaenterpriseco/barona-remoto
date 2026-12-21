@@ -826,5 +826,18 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "La carpeta seleccionada no está vacía. La instalación puede eliminar los datos existentes. Considera elegir otra carpeta."),
         ("Request approval", "Solicitar aprobación"),
         ("Forever", "Para siempre"),
+        // Barona Remoto (estas entradas reemplazan a las anteriores con la misma clave)
+        ("Your Desktop", "Mi equipo"),
+        ("desk_tip", "Comparte estos datos solo con alguien de confianza para que te ayude."),
+        ("Control Remote Desktop", "Conectarme a un equipo"),
+        ("One-time Password", "Clave temporal"),
+        ("Enter Remote ID", "Escribe el ID del equipo"),
+        ("Recent sessions", "Recientes"),
+        ("Discovered", "En mi red"),
+        ("Address book", "Libreta"),
+        ("Secure remote support", "Soporte remoto seguro"),
+        ("Permanent access active", "Acceso permanente activo"),
+        ("barona_scam_tip", "Barona nunca te llamará a pedir tu ID y tu clave. Si alguien lo hace, cuelga."),
+        ("barona_connect_subtitle", "Escribe el ID que te dieron y pulsa Conectar."),
     ].iter().cloned().collect();
 }
