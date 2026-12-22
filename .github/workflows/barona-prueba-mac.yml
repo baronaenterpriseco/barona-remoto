@@ -1,0 +1,13 @@
+# Prueba rapida: confirma si GitHub asigna maquinas Mac por tipo.
+name: Barona Remoto - prueba maquinas Mac
+on: workflow_dispatch
+jobs:
+  probar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-latest, macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - run: uname -m && sw_vers
