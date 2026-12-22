@@ -150,7 +150,8 @@ class HomePageState extends State<HomePage> {
         ],
       );
     }
-    return Text(bind.mainGetAppNameSync());
+    final n = bind.mainGetAppNameSync();
+    return Text(n == 'BaronaRemoto' ? 'Barona Remoto' : n);
   }
 }
 

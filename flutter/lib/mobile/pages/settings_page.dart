@@ -38,7 +38,7 @@ class SettingsPage extends StatefulWidget implements PageShape {
   State<SettingsPage> createState() => _SettingsState();
 }
 
-const url = 'https://rustdesk.com/';
+const url = 'https://baronaenterprise.com/productos/barona-remoto';
 
 enum KeepScreenOn {
   never,
@@ -1066,7 +1066,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 title: Text(translate("Version: ") + version),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('rustdesk.com',
+                  child: Text('baronaenterprise.com',
                       style: TextStyle(
                         decoration: TextDecoration.underline,
                       )),
@@ -1099,8 +1099,20 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             SettingsTile(
               title: Text(translate("Privacy Statement")),
               onPressed: (context) =>
-                  launchUrlString('https://rustdesk.com/privacy.html'),
+                  launchUrlString(
+                      'https://baronaenterprise.com/terminos-barona-remoto'),
               leading: Icon(Icons.privacy_tip),
+            ),
+            SettingsTile(
+              title: Text('Copyright © ${DateTime.now().year} Barona Enterprise'),
+              value: Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  'La excelencia no tiene competencia.\n\nBasado en software de código abierto (AGPL-3.0) de Purslane Tech Pte. Ltd. Código fuente: github.com/baronaenterpriseco/barona-remoto',
+                  style: TextStyle(fontSize: 11, color: Colors.grey),
+                ),
+              ),
+              leading: Icon(Icons.copyright),
             )
           ],
         ),
@@ -1207,17 +1219,17 @@ void showThemeSettings(OverlayDialogManager dialogManager) async {
 void showAbout(OverlayDialogManager dialogManager) {
   dialogManager.show((setState, close, context) {
     return CustomAlertDialog(
-      title: Text(translate('About RustDesk')),
+      title: Text('${translate('About')} Barona Remoto'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: $version'),
         InkWell(
             onTap: () async {
-              const url = 'https://rustdesk.com/';
+              const url = 'https://baronaenterprise.com/productos/barona-remoto';
               await launchUrl(Uri.parse(url));
             },
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('rustdesk.com',
+              child: Text('baronaenterprise.com',
                   style: TextStyle(
                     decoration: TextDecoration.underline,
                   )),
