@@ -38,12 +38,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: ${{ fromJSON(inputs.arquitectura == 'apple' && '["apple"]' || inputs.arquitectura == 'intel' && '["intel"]' || '["intel","apple"]') }}
+        nombre: [intel, apple]
+        exclude:
+          - nombre: ${{ inputs.arquitectura == 'apple' && 'intel' || 'ninguna' }}
+          - nombre: ${{ inputs.arquitectura == 'intel' && 'apple' || 'ninguna' }}
         include:
           - nombre: intel
             job: { target: x86_64-apple-darwin, os: macos-15-intel, extra-build-args: "", arch: x86_64, nombre: intel }
           - nombre: apple
-            job: { target: aarch64-apple-darwin, os: macos-26, extra-build-args: "--screencapturekit", arch: aarch64, nombre: apple }
+            job: { target: aarch64-apple-darwin, os: macos-15, extra-build-args: "--screencapturekit", arch: aarch64, nombre: apple }
     steps:
       - name: Export GitHub Actions cache environment variables
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
@@ -60,7 +63,8 @@ jobs:
       - name: Install build runtime
         run: |
           # 'brew link' puede chocar con lo que ya trae la imagen: no importa, se usan las rutas gnubin
-          brew install llvm create-dmg gnu-sed coreutils || true
+          # llvm no se usa (bindgen usa el clang de Xcode) y en Intel Homebrew lo compila desde cero (horas)
+          brew install create-dmg gnu-sed coreutils || true
           test -x "$(brew --prefix gnu-sed)/libexec/gnubin/sed"
           test -x "$(brew --prefix coreutils)/libexec/gnubin/sha1sum"
           command -v create-dmg
