@@ -10,6 +10,11 @@ on:
         description: "Crear release con los DMG"
         type: boolean
         default: true
+      arquitectura:
+        description: "Que compilar"
+        type: choice
+        options: [ambas, apple, intel]
+        default: ambas
 
 env:
   MAC_RUST_VERSION: "1.81"
@@ -33,9 +38,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job:
-          - { target: x86_64-apple-darwin, os: macos-15-intel, extra-build-args: "", arch: x86_64, nombre: intel }
-          - { target: aarch64-apple-darwin, os: macos-14, extra-build-args: "--screencapturekit", arch: aarch64, nombre: apple }
+        nombre: ${{ fromJSON(inputs.arquitectura == 'apple' && '["apple"]' || inputs.arquitectura == 'intel' && '["intel"]' || '["intel","apple"]') }}
+        include:
+          - nombre: intel
+            job: { target: x86_64-apple-darwin, os: macos-15-intel, extra-build-args: "", arch: x86_64, nombre: intel }
+          - nombre: apple
+            job: { target: aarch64-apple-darwin, os: macos-26, extra-build-args: "--screencapturekit", arch: aarch64, nombre: apple }
     steps:
       - name: Export GitHub Actions cache environment variables
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
