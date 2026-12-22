@@ -932,10 +932,18 @@ def build_deb_from_folder(version, binary_folder, want_drm=False):
 
 
 def build_flutter_dmg(version, features):
+    # Barona: BARONA_CROSS_TARGET=aarch64-apple-darwin compila la version Apple Silicon desde un Mac Intel
+    cross = os.environ.get('BARONA_CROSS_TARGET', '')
     if not skip_cargo:
         # set minimum osx build target, now is 10.14, which is the same as the flutter xcode project
+        min_os = os.environ.get('MACOSX_DEPLOYMENT_TARGET', '10.14')
+        target_arg = f' --target {cross}' if cross else ''
         system2(
-            f'MACOSX_DEPLOYMENT_TARGET=10.14 cargo build --locked --features {features} --release')
+            f'MACOSX_DEPLOYMENT_TARGET={min_os} cargo build --locked --features {features} --release{target_arg}')
+    if cross:
+        os.makedirs('target/release', exist_ok=True)
+        system2(f'cp target/{cross}/release/liblibrustdesk.dylib target/release/liblibrustdesk.dylib')
+        system2(f'cp target/{cross}/release/service target/release/service')
     # copy dylib
     system2(
         "cp target/release/liblibrustdesk.dylib target/release/librustdesk.dylib")
@@ -944,8 +952,12 @@ def build_flutter_dmg(version, features):
     # so the universal-by-default ARCHS_STANDARD doesn't try to link a missing slice.
     # FLUTTER_XCODE_* env vars are forwarded to xcodebuild as build settings.
     mac_arch = 'arm64' if platform.machine().lower() in ('arm64', 'aarch64') else 'x86_64'
+    only_active = 'YES'
+    if cross:
+        mac_arch = 'arm64' if cross.startswith('aarch64') else 'x86_64'
+        only_active = 'NO'
     system2(
-        f'FLUTTER_XCODE_ARCHS={mac_arch} FLUTTER_XCODE_ONLY_ACTIVE_ARCH=YES flutter build macos --release')
+        f'FLUTTER_XCODE_ARCHS={mac_arch} FLUTTER_XCODE_ONLY_ACTIVE_ARCH={only_active} flutter build macos --release')
     system2('cp -rf ../target/release/service ./build/macos/Build/Products/Release/RustDesk.app/Contents/MacOS/')
     '''
     system2(
