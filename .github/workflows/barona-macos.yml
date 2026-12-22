@@ -143,7 +143,14 @@ jobs:
 
       - name: Install vcpkg dependencies
         run: |
-          if ! $VCPKG_ROOT/vcpkg install --triplet ${{ matrix.job.triplet }} --host-triplet ${{ matrix.job.triplet }} --x-install-root="$VCPKG_ROOT/installed"; then
+          if [ "${{ matrix.job.cruzado }}" = "true" ]; then
+            # ffmpeg viene marcado host:true (se instalaria para Intel). En la compilacion cruzada lo pedimos
+            # para el destino (arm64); las herramientas (pkgconf, etc.) siguen siendo de Intel para poder ejecutarse.
+            jq '.dependencies |= ([.[] | select((type == "object" and .name == "ffmpeg" and .host == false) | not)] | map(if type == "object" and .name == "ffmpeg" then .host = false else . end))' vcpkg.json > vcpkg.tmp.json
+            mv vcpkg.tmp.json vcpkg.json
+            jq -c '.dependencies[] | select(type == "object" and .name == "ffmpeg") | {name, host, platform}' vcpkg.json
+          fi
+          if ! $VCPKG_ROOT/vcpkg install --triplet ${{ matrix.job.triplet }} --x-install-root="$VCPKG_ROOT/installed"; then
             find "${VCPKG_ROOT}/" -name "*.log" | while read -r _1; do echo "$_1:"; cat "$_1"; done
             exit 1
           fi
