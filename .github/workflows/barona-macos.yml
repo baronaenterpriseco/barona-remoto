@@ -51,7 +51,11 @@ jobs:
 
       - name: Install build runtime
         run: |
-          brew install llvm create-dmg gnu-sed coreutils
+          # 'brew link' puede chocar con lo que ya trae la imagen: no importa, se usan las rutas gnubin
+          brew install llvm create-dmg gnu-sed coreutils || true
+          test -x "$(brew --prefix gnu-sed)/libexec/gnubin/sed"
+          test -x "$(brew --prefix coreutils)/libexec/gnubin/sha1sum"
+          command -v create-dmg
           command -v pkg-config &>/dev/null || brew install pkg-config
           echo "$(brew --prefix gnu-sed)/libexec/gnubin" >> "$GITHUB_PATH"
           echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
