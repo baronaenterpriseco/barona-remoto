@@ -151,7 +151,11 @@ class HomePageState extends State<HomePage> {
       );
     }
     final n = bind.mainGetAppNameSync();
-    return Text(n == 'BaronaRemoto' ? 'Barona Remoto' : n);
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      ClipRRect(borderRadius: BorderRadius.circular(7), child: loadIcon(28)),
+      const SizedBox(width: 10),
+      Text(n == 'BaronaRemoto' ? 'Barona Remoto' : n),
+    ]);
   }
 }
 

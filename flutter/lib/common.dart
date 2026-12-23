@@ -394,9 +394,20 @@ class MyTheme {
     hoverColor: Color.fromARGB(255, 224, 224, 224),
     scaffoldBackgroundColor: Color(0xFFF4F7FD),
     dialogBackgroundColor: Colors.white,
-    appBarTheme: AppBarTheme(
-      shadowColor: Colors.transparent,
-    ),
+    appBarTheme: isMobile
+        ? AppBarTheme(
+            backgroundColor: baronaNavy,
+            foregroundColor: Colors.white,
+            shadowColor: Colors.transparent,
+            titleTextStyle: TextStyle(
+                fontFamily: 'Lexend',
+                fontSize: 19,
+                fontWeight: FontWeight.w600,
+                color: Colors.white),
+          )
+        : AppBarTheme(
+            shadowColor: Colors.transparent,
+          ),
     dialogTheme: DialogTheme(
       elevation: 15,
       shape: RoundedRectangleBorder(
@@ -493,9 +504,20 @@ class MyTheme {
     hoverColor: Color(0xFF16264D),
     scaffoldBackgroundColor: Color(0xFF08112A),
     dialogBackgroundColor: Color(0xFF08112A),
-    appBarTheme: AppBarTheme(
-      shadowColor: Colors.transparent,
-    ),
+    appBarTheme: isMobile
+        ? AppBarTheme(
+            backgroundColor: baronaNavyDeep,
+            foregroundColor: Colors.white,
+            shadowColor: Colors.transparent,
+            titleTextStyle: TextStyle(
+                fontFamily: 'Lexend',
+                fontSize: 19,
+                fontWeight: FontWeight.w600,
+                color: Colors.white),
+          )
+        : AppBarTheme(
+            shadowColor: Colors.transparent,
+          ),
     dialogTheme: DialogTheme(
       elevation: 15,
       shape: RoundedRectangleBorder(
