@@ -3822,14 +3822,18 @@ Widget loadPowered(BuildContext context) {
         launchUrl(Uri.parse('https://rustdesk.com'));
       },
       child: Opacity(
-          opacity: 0.5,
+          opacity: isDesktop ? 0.85 : 0.5,
           child: Text(
             translate("powered_by_me"),
             overflow: TextOverflow.clip,
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
-                ?.copyWith(fontSize: 9, decoration: TextDecoration.underline),
+                ?.copyWith(
+                    fontSize: isDesktop ? 10 : 9,
+                    color: isDesktop ? MyTheme.baronaInk2 : null,
+                    decoration: TextDecoration.underline,
+                    decorationColor: isDesktop ? MyTheme.baronaInk2 : null),
           )),
     ),
   ).marginOnly(top: 6);
